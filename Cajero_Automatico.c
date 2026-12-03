@@ -7,10 +7,10 @@
 
 // Funciones
 int Cajero_Existe(const char usuario_tarjeta[], char numero_tarjeta[][MAX_CADENA], int total_usuarios);
-void Cajero_Datos(int usuario_indice, char nombre[][MAX_CADENA], double saldo[]);
-double Usuarios_Retiro(int usuario_indice, char nombre[][MAX_CADENA], double saldo[], double efectivo_disponible);
-void Usuarios_Depositos(int usuario_indice, char nombre[][MAX_CADENA], double saldo[]);
-void Usuarios_Transferencia(int usuario_indice, char nombre[][MAX_CADENA], double saldo[], char numero_tarjeta[][MAX_CADENA], int total_usuarios);
+void Cajero_Datos(int usuario_indice, char nombre[][MAX_CADENA], float saldo[]);
+float Usuarios_Retiro(int usuario_indice, char nombre[][MAX_CADENA], float saldo[], float efectivo_disponible);
+void Usuarios_Depositos(int usuario_indice, char nombre[][MAX_CADENA], float saldo[]);
+void Usuarios_Transferencia(int usuario_indice, char nombre[][MAX_CADENA], float saldo[], char numero_tarjeta[][MAX_CADENA], int total_usuarios);
 void Usuarios_NuevoNIP(int usuario_indice, char nip[][MAX_CADENA]);
 void limpiarBuffer();
 
@@ -28,7 +28,7 @@ int main() {
         "0912",
         "4312"
     };
-    double saldo[TOTAL_USUARIOS] = {
+    float saldo[TOTAL_USUARIOS] = {
         1000.0,
         1100.0,
         700.0,
@@ -43,8 +43,8 @@ int main() {
 
     int sesion_operacion = 0;
     int sesion_identificador = -1;
-    double sesion_efectivo = 200000.0;
-    double monto_retirado = 0.0;
+    float sesion_efectivo = 200000.0;
+    float monto_retirado = 0.0;
     char sesion_tarjeta[MAX_CADENA];
     char sesion_nip[MAX_CADENA];
     bool acceso_concedido = false;
@@ -139,14 +139,14 @@ int Cajero_Existe(const char usuario_tarjeta[], char numero_tarjeta[][MAX_CADENA
     return id;
 }
 
-void Cajero_Datos(int usuario_indice, char nombre[][MAX_CADENA], double saldo[]) {
+void Cajero_Datos(int usuario_indice, char nombre[][MAX_CADENA], float saldo[]) {
     printf("Usuario/a: %s\n", nombre[usuario_indice]);
     printf("Saldo disponible: $%.2f\n", saldo[usuario_indice]);
 }
 
-double Usuarios_Retiro(int usuario_indice, char nombre[][MAX_CADENA], double saldo[], double efectivo_disponible) {
+float Usuarios_Retiro(int usuario_indice, char nombre[][MAX_CADENA], float saldo[], float efectivo_disponible) {
     int contador = 1;
-    double cantidad_retiro = 0.0;
+    float cantidad_retiro = 0.0;
 
     while (contador < 3) {
         printf("Usuario/a: %s\n", nombre[usuario_indice]);
@@ -173,9 +173,9 @@ double Usuarios_Retiro(int usuario_indice, char nombre[][MAX_CADENA], double sal
     return cantidad_retiro;
 }
 
-void Usuarios_Depositos(int usuario_indice, char nombre[][MAX_CADENA], double saldo[]) {
+void Usuarios_Depositos(int usuario_indice, char nombre[][MAX_CADENA], float saldo[]) {
     int contador = 1;
-    double cantidad_deposito = 0.0;
+    float cantidad_deposito = 0.0;
 
     while (contador < 3) {
         printf("Usuario/a: %s\n", nombre[usuario_indice]);
@@ -199,10 +199,10 @@ void Usuarios_Depositos(int usuario_indice, char nombre[][MAX_CADENA], double sa
     }
 }
 
-void Usuarios_Transferencia(int usuario_indice, char nombre[][MAX_CADENA], double saldo[], char numero_tarjeta[][MAX_CADENA], int total_usuarios) {
+void Usuarios_Transferencia(int usuario_indice, char nombre[][MAX_CADENA], float saldo[], char numero_tarjeta[][MAX_CADENA], int total_usuarios) {
     int contador = 1, contador_monto, usuario_transferencia_id = -1;
     char usuario_transferencia[MAX_CADENA];
-    double cantidad_transferencia = 0.0;
+    float cantidad_transferencia = 0.0;
 
     while (contador < 3) {
         printf("Usuario/a: %s\n", nombre[usuario_indice]);
