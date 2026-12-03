@@ -53,7 +53,7 @@ int main() {
 
     // Bucle de validación de credenciales
     while (!acceso_concedido) {
-        printf("Ingrese el número de tarjeta:\n");
+        printf("Ingrese el numero de tarjeta:\n");
         scanf("%49s", sesion_tarjeta);
         limpiarBuffer();
 
@@ -73,11 +73,11 @@ int main() {
     // Menú principal de operaciones
     while (sesion_operacion != 6) {
         printf("======================= Seleccione =======================\n");
-        printf("Número de tarjeta: %s\n", numero_tarjeta[sesion_identificador]);
+        printf("Numero de tarjeta: %s\n", numero_tarjeta[sesion_identificador]);
         printf("Usuario: %s\n\n", nombre[sesion_identificador]);
         printf("1. Consultar Saldo\n");
         printf("2. Retiro de efectivo\n");
-        printf("3. Depósito\n");
+        printf("3. Deposito\n");
         printf("4. Transferencia\n");
         printf("5. Cambio de NIP\n");
         printf("6. Cerrar sesión\n");
@@ -108,7 +108,7 @@ int main() {
                 printf("Muchas gracias por su preferencia.\n");
                 break;
             default:
-                printf("Opción inválida.\n");
+                printf("Opcion invalida.\n");
                 break;
         }
 
@@ -160,14 +160,14 @@ float Usuarios_Retiro(int usuario_indice, char nombre[][MAX_CADENA], float saldo
             printf("¡Retiro exitoso!\n");
             contador = 3; // Para salir del bucle
         } else {
-            printf("¡Cantidad inválida! Debe ser entre $1 y su saldo disponible.\n");
+            printf("¡Cantidad invalida! Debe ser entre $1 y su saldo disponible.\n");
             contador++;
             cantidad_retiro = 0.0;
         }
     }
 
     if (contador == 3 && cantidad_retiro == 0.0) {
-        printf("Usted ha superado el límite de intentos.\n");
+        printf("Usted ha superado el limite de intentos.\n");
     }
 
     return cantidad_retiro;
@@ -186,7 +186,7 @@ void Usuarios_Depositos(int usuario_indice, char nombre[][MAX_CADENA], float sal
 
         if (cantidad_deposito > 0 && cantidad_deposito < 10000) {
             saldo[usuario_indice] += cantidad_deposito;
-            printf("¡Depósito exitoso!\n");
+            printf("¡Deposito exitoso!\n");
             contador = 3;
         } else {
             printf("La cantidad debe estar entre $0 y $10,000.\n");
@@ -195,7 +195,7 @@ void Usuarios_Depositos(int usuario_indice, char nombre[][MAX_CADENA], float sal
     }
 
     if (contador == 3 && (cantidad_deposito <= 0 || cantidad_deposito >= 10000)) {
-        printf("Usted ha superado el límite de intentos.\n");
+        printf("Usted ha superado el limite de intentos.\n");
     }
 }
 
@@ -237,17 +237,17 @@ void Usuarios_Transferencia(int usuario_indice, char nombre[][MAX_CADENA], float
             }
             // Si falló los intentos del monto, salimos también del bucle principal
             if (contador != 3) {
-                printf("Usted ha superado el límite de intentos para el monto.\n");
+                printf("Usted ha superado el limite de intentos para el monto.\n");
                 contador = 3; 
             }
         } else {
-            printf("Número de cuenta inválido o intentó transferirse a sí mismo.\n");
+            printf("Numero de cuenta invalido o intento transferirse a si mismo.\n");
             contador++;
         }
     }
 
     if (contador == 3 && usuario_transferencia_id == -1) {
-        printf("Usted ha superado el límite de intentos.\n");
+        printf("Usted ha superado el limite de intentos.\n");
     }
 }
 
