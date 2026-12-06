@@ -79,7 +79,7 @@ def Usuarios_Transferencia(usuario_indice, usuarios):
 
                     print("Transferencia exitosa!")
                     print("El/la señor/a: ", usuarios["usuarios"][usuario_indice]["nombre"])
-                    print("Ha transferido $", str(cantidad_transferencia), "al usuario: ", usuarios["usuari"][usuario_transferencia_id]["nombre"])
+                    print("Ha transferido $", str(cantidad_transferencia), "al usuario: ", usuarios["usuarios"][usuario_transferencia_id]["nombre"])
 
                     return 0
                 else:
