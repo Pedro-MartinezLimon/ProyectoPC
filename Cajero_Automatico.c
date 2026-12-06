@@ -157,10 +157,10 @@ float Usuarios_Retiro(int usuario_indice, char nombre[][MAX_CADENA], float saldo
 
         if (cantidad_retiro >= 1 && cantidad_retiro <= efectivo_disponible && cantidad_retiro <= saldo[usuario_indice]) {
             saldo[usuario_indice] -= cantidad_retiro;
-            printf("¡Retiro exitoso!\n");
+            printf("Retiro exitoso\n");
             contador = 3; // Para salir del bucle
         } else {
-            printf("¡Cantidad invalida! Debe ser entre $1 y su saldo disponible.\n");
+            printf("Cantidad invalida. Debe ser entre $1 y su saldo disponible.\n");
             contador++;
             cantidad_retiro = 0.0;
         }
@@ -186,7 +186,7 @@ void Usuarios_Depositos(int usuario_indice, char nombre[][MAX_CADENA], float sal
 
         if (cantidad_deposito > 0 && cantidad_deposito < 10000) {
             saldo[usuario_indice] += cantidad_deposito;
-            printf("¡Deposito exitoso!\n");
+            printf("Deposito exitoso\n");
             contador = 3;
         } else {
             printf("La cantidad debe estar entre $0 y $10,000.\n");
@@ -224,8 +224,8 @@ void Usuarios_Transferencia(int usuario_indice, char nombre[][MAX_CADENA], float
                     saldo[usuario_indice] -= cantidad_transferencia;
                     saldo[usuario_transferencia_id] += cantidad_transferencia;
 
-                    printf("¡Transferencia exitosa!\n");
-                    printf("El/la señor/a: %s\n", nombre[usuario_indice]);
+                    printf("Transferencia exitosa\n");
+                    printf("El/la usuario/a: %s\n", nombre[usuario_indice]);
                     printf("Ha transferido $%.2f al usuario: %s\n", cantidad_transferencia, nombre[usuario_transferencia_id]);
 
                     contador_monto = 3;
