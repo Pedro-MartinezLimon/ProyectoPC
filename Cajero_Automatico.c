@@ -49,7 +49,7 @@ int main() {
     char sesion_nip[MAX_CADENA];
     bool acceso_concedido = false;
 
-    printf("======================= Cajero Automático =======================\n");
+    printf("======================= Cajero Automatico =======================\n");
 
     // Bucle de validación de credenciales
     while (!acceso_concedido) {
@@ -66,7 +66,7 @@ int main() {
         if (sesion_identificador != -1 && strcmp(nip[sesion_identificador], sesion_nip) == 0) {
             acceso_concedido = true;
         } else {
-            printf("Número de tarjeta o NIP inválidos. Intente de nuevo.\n\n");
+            printf("Numero de tarjeta o NIP invalidos. Intente de nuevo.\n\n");
         }
     }
 
@@ -80,7 +80,7 @@ int main() {
         printf("3. Deposito\n");
         printf("4. Transferencia\n");
         printf("5. Cambio de NIP\n");
-        printf("6. Cerrar sesión\n");
+        printf("6. Cerrar sesion\n");
         
         if (scanf("%d", &sesion_operacion) != 1) {
             sesion_operacion = 0; 
@@ -152,7 +152,7 @@ float Usuarios_Retiro(int usuario_indice, char nombre[][MAX_CADENA], float saldo
         printf("Usuario/a: %s\n", nombre[usuario_indice]);
         printf("Saldo disponible: $%.2f\n", saldo[usuario_indice]);
         printf("Ingrese la cantidad a retirar:\n");
-        scanf("%lf", &cantidad_retiro);
+        scanf("%f", &cantidad_retiro);
         limpiarBuffer();
 
         if (cantidad_retiro >= 1 && cantidad_retiro <= efectivo_disponible && cantidad_retiro <= saldo[usuario_indice]) {
@@ -181,7 +181,7 @@ void Usuarios_Depositos(int usuario_indice, char nombre[][MAX_CADENA], float sal
         printf("Usuario/a: %s\n", nombre[usuario_indice]);
         printf("Saldo disponible: $%.2f\n", saldo[usuario_indice]);
         printf("Ingrese la cantidad a depositar:\n");
-        scanf("%lf", &cantidad_deposito);
+        scanf("%f", &cantidad_deposito);
         limpiarBuffer();
 
         if (cantidad_deposito > 0 && cantidad_deposito < 10000) {
@@ -217,7 +217,7 @@ void Usuarios_Transferencia(int usuario_indice, char nombre[][MAX_CADENA], float
             contador_monto = 1;
             while (contador_monto < 3) {
                 printf("Ingrese la cantidad a transferir:\n");
-                scanf("%lf", &cantidad_transferencia);
+                scanf("%f", &cantidad_transferencia);
                 limpiarBuffer();
 
                 if (cantidad_transferencia > 0 && cantidad_transferencia <= saldo[usuario_indice]) {
@@ -279,7 +279,7 @@ void Usuarios_NuevoNIP(int usuario_indice, char nip[][MAX_CADENA]) {
             }
             // Si falló los intentos del nuevo NIP, salimos del bucle principal
             if (contador != 3) {
-                printf("Usted superó el límite de intentos para el nuevo NIP.\n");
+                printf("Usted supero el limite de intentos para el nuevo NIP.\n");
                 contador = 3;
             }
         } else {
@@ -289,6 +289,6 @@ void Usuarios_NuevoNIP(int usuario_indice, char nip[][MAX_CADENA]) {
     }
 
     if (contador == 3 && strcmp(usuario_nip, nip[usuario_indice]) != 0) {
-        printf("Usted superó el límite de intentos.\n");
+        printf("Usted supero el limite de intentos.\n");
     }
 }
